@@ -1,56 +1,67 @@
-import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import CustomCursor from "@/components/CustomCursor";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  subsets: ["latin"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const ibmMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f5f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0e14" },
+  ],
+};
 
 export const metadata: Metadata = {
-  title: "MENOPIXELS.STUDIO | AI Product Cinema & Web Engineering Lab",
-  description:
-    "Custom AI identity models trained on your exact product, cinema-grade 9:16 video ads delivered in 48 hours, and bespoke web engineering.",
   metadataBase: new URL("https://menopixels.studio"),
-  icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  title: {
+    default: "Meno Pixels | Independent Software Studio",
+    template: "%s | Meno Pixels",
   },
+  description:
+    "Meno Pixels builds open-source financial charting software, video and GLSL creative tools, backend security blueprints, and web applications.",
   openGraph: {
-    title: "MENOPIXELS.STUDIO | AI Product & UGC Video Ad Studio",
+    title: "Meno Pixels",
     description:
-      "We train custom AI identity models on your exact product and deliver cinema-grade 9:16 video ads in 48 hours. Zero shipping. Zero studio rentals. Zero warped labels.",
+      "Home of Meno Charts, VoiceFrame, menoCuts, Gravitas-01, VibeFortify, and studio web projects.",
+    url: "https://menopixels.studio",
+    siteName: "Meno Pixels",
+    images: [{ url: "/brand/logo-stacked.jpg", width: 1000, height: 1000, alt: "Meno Pixels logo" }],
     type: "website",
-    images: [
-      {
-        url: "/brand/logo-stacked.jpg",
-        width: 1000,
-        height: 1000,
-        alt: "MenoPixels Studio brand mark",
-      },
-    ],
   },
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var saved = localStorage.getItem("menopixels-theme");
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+    document.documentElement.dataset.theme = theme;
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -60,16 +71,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${jakartaSans.variable} ${ibmMono.variable}`}
     >
-      <body className="bg-[var(--bg-void)] text-[var(--ink-primary)] antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <SmoothScrollProvider>
-          <CustomCursor />
-          {children}
-        </SmoothScrollProvider>
+        {children}
       </body>
     </html>
   );

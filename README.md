@@ -1,71 +1,29 @@
-# Meno Pixels — Web & E-commerce Studio
+# Meno Pixels Studio (`menopixels.studio`)
 
-Premium agency website built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
+Official organization directory and product hub for **Meno Pixels**, built with Next.js App Router, React, TypeScript, and Tailwind CSS.
 
-## Tech Stack
-- **Next.js 15** (App Router)
-- **TypeScript**
-- **Tailwind CSS**
-- **Framer Motion** (parallax, scroll animations, mouse glow)
-- **Lucide React** (icons)
+## Direct Slash Routes
 
-## Run Locally
+- `/` : Meno Pixels organization home, Meno Charts MT5 flagship download, searchable project ledger, and video/3D showcase
+- `/charts` (aliases `/mt5`, `/menocharts`) : Meno Charts desktop terminal & direct Windows x64 MT5 / Standard downloads
+- `/voiceframe` (aliases `/video`, `/ai-video`) : VoiceFrame AI video builder and voiceover-synced overlay generator
+- `/cuts` (alias `/menocuts`) : menoCuts WebGL2 multi-layer video editor and GLSL shader engine
+- `/gravitas` : Gravitas-01 Three.js + GLSL localized gravimetric field simulator
+- `/vibefortify` (alias `/security`) : VibeFortify backend security skills and OWASP hardening blueprints
+- `/arena` : Meno Arena esports tournament operations platform
+- `/wanderroute` : WanderRoute Sri Lanka trip planner
+- `/mira` : MIRA personal routine dashboard
+
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
-
-## Build for Production
+## Production Build
 
 ```bash
 npm run build
 npm start
-```
-
-## Deploy to Vercel
-
-1. Push this repo to GitHub
-2. Go to [vercel.com](https://vercel.com) → New Project
-3. Import your GitHub repo
-4. Click **Deploy** — Vercel auto-detects Next.js, no config needed
-
-## Connect Your Domain (menopixels.studio)
-
-1. In Vercel Dashboard → your project → **Settings** → **Domains**
-2. Add `menopixels.studio` and `www.menopixels.studio`
-3. In your domain registrar DNS settings, add:
-   - **A record**: `@` → `76.76.21.21`
-   - **CNAME**: `www` → `cname.vercel-dns.com`
-4. Wait 5–10 minutes for DNS propagation
-
-## Customise
-
-- **WhatsApp number**: Replace all `947XXXXXXXX` with your real number (e.g. `94771234567`)
-- **Email**: Replace `hello@menopixels.studio` in `Footer.tsx`
-- **Portfolio**: Edit `Work.tsx` to add/remove projects
-- **Packages**: Edit `Packages.tsx` pricing features
-
-## File Structure
-
-```
-app/
-  layout.tsx          → SEO metadata, fonts
-  globals.css         → Design tokens, animations, utilities
-  page.tsx            → Assembles all sections
-components/
-  Navbar.tsx          → Sticky glassmorphism nav
-  MouseGlow.tsx       → Cursor glow effect
-  sections/
-    Hero.tsx          → Parallax hero with floating cards
-    Problem.tsx       → Problem statement cards
-    Services.tsx      → Main service cards
-    Work.tsx          → Portfolio with Web/Video tabs
-    Packages.tsx      → Pricing packages
-    Process.tsx       → 5-step process timeline
-    WhyUs.tsx         → Value proposition grid
-    CTA.tsx           → Final call to action
-    Footer.tsx        → Footer with links
 ```
